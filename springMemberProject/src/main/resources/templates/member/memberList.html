@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>회원 목록</title>
+</head>
+<body>
+	<h2>회원 목록</h2>
+	<a th:href="@{/member/openMemberInsert.do}" class="btn">회원 등록</a>
+	<table>
+		<thead>
+			<tr>
+				<th>아이디</th>
+				<th>주소</th>
+				<th>전화번호</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:if="${#lists.isEmpty(memberList)}">
+				<td colspan="3" style="text-align: center; color: #999;">등록된 회원이 없습니다.</td>
+			</tr>
+			
+			<tr th:each="member : ${memberList}">
+				<td>
+					<a th:href="@{/member/memberDetail.do(id=${member.id})}" class="link-id" th:text="${member.id}"></a>
+				</td>
+				<td th:text="${member.addr}"></td>
+				<td th:text="${member.tel}"></td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>
